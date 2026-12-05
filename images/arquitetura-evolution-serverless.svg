@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1320" height="720" viewBox="0 0 1320 720" role="img" aria-label="Evolução de um site: S3 estático, EC2 LAMP e DynamoDB serverless">
+  <defs>
+    <style>
+      .title{font:700 28px Arial,sans-serif;fill:#1f2937}
+      .sub{font:14px Arial,sans-serif;fill:#4b5563}
+      .label{font:700 14px Arial,sans-serif;fill:#1f2937}
+      .small{font:12px Arial,sans-serif;fill:#374151}
+      .tiny{font:11px Arial,sans-serif;fill:#4b5563}
+      .box{fill:#ffffff;stroke:#9ca3af;stroke-width:1.5;rx:10;ry:10}
+      .phase{fill:#f8fafc;stroke:#cbd5e1;stroke-width:1.5;rx:14;ry:14}
+      .s3{fill:#ecfeff;stroke:#06b6d4;stroke-width:2;rx:10;ry:10}
+      .ec2{fill:#fff7ed;stroke:#f59e0b;stroke-width:2;rx:10;ry:10}
+      .db{fill:#fef2f2;stroke:#ef4444;stroke-width:2;rx:10;ry:10}
+      .ddb{fill:#ecfdf5;stroke:#10b981;stroke-width:2;rx:10;ry:10}
+      .user{fill:#eff6ff;stroke:#3b82f6;stroke-width:2;rx:10;ry:10}
+      .a{stroke:#4b5563;stroke-width:2.2;fill:none;marker-end:url(#m))}
+      .ab{stroke:#2563eb;stroke-width:2.2;fill:none;marker-end:url(#mb))}
+      .ao{stroke:#d97706;stroke-width:2.2;fill:none;marker-end:url(#mo))}
+      .ag{stroke:#059669;stroke-width:2.2;fill:none;marker-end:url(#mg))}
+    </style>
+    <marker id="m" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0,0 L9,3 L0,6 Z" fill="#4b5563"/></marker>
+    <marker id="mb" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0,0 L9,3 L0,6 Z" fill="#2563eb"/></marker>
+    <marker id="mo" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0,0 L9,3 L0,6 Z" fill="#d97706"/></marker>
+    <marker id="mg" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0,0 L9,3 L0,6 Z" fill="#059669"/></marker>
+  </defs>
+  <rect width="1320" height="720" fill="#f8fafc"/>
+  <text x="660" y="42" text-anchor="middle" class="title">Evolução de um site: servidor único → serverless (camada de dados)</text>
+  <text x="660" y="68" text-anchor="middle" class="sub">Fase 1: S3 estático  |  Fase 2: EC2 + LAMP + MySQL  |  Fase 3: EC2 + DynamoDB</text>
+
+  <!-- User -->
+  <rect x="60" y="300" width="140" height="100" class="user"/>
+  <text x="130" y="338" text-anchor="middle" class="label">Cliente</text>
+  <text x="130" y="360" text-anchor="middle" class="small">Navegador</text>
+  <text x="130" y="380" text-anchor="middle" class="tiny">HTTP</text>
+
+  <!-- Phase 1 -->
+  <rect x="260" y="140" width="280" height="420" class="phase"/>
+  <text x="400" y="172" text-anchor="middle" class="label">Fase 1 — Site estático</text>
+  <rect x="305" y="260" width="190" height="150" class="s3"/>
+  <text x="400" y="298" text-anchor="middle" class="label">Amazon S3</text>
+  <text x="400" y="322" text-anchor="middle" class="small">Bucket (website)</text>
+  <text x="400" y="346" text-anchor="middle" class="tiny">index.html</text>
+  <text x="400" y="364" text-anchor="middle" class="tiny">css / images</text>
+  <text x="400" y="388" text-anchor="middle" class="tiny">conteúdo fixo</text>
+
+  <!-- Phase 2 -->
+  <rect x="580" y="140" width="320" height="420" class="phase"/>
+  <text x="740" y="172" text-anchor="middle" class="label">Fase 2 — Dinâmico (LAMP)</text>
+  <rect x="625" y="220" width="230" height="150" class="ec2"/>
+  <text x="740" y="252" text-anchor="middle" class="label">Amazon EC2</text>
+  <text x="740" y="274" text-anchor="middle" class="small">Linux + Apache + PHP</text>
+  <text x="740" y="298" text-anchor="middle" class="tiny">página renderizada</text>
+  <text x="740" y="318" text-anchor="middle" class="tiny">atualização de sabores</text>
+  <text x="740" y="348" text-anchor="middle" class="tiny">servidor único</text>
+  <rect x="655" y="420" width="170" height="90" class="db"/>
+  <text x="740" y="452" text-anchor="middle" class="label">MySQL (local)</text>
+  <text x="740" y="474" text-anchor="middle" class="small">na própria instância</text>
+  <text x="740" y="494" text-anchor="middle" class="tiny">admin/escala manual</text>
+
+  <!-- Phase 3 -->
+  <rect x="940" y="140" width="320" height="420" class="phase"/>
+  <text x="1100" y="172" text-anchor="middle" class="label">Fase 3 — Dados serverless</text>
+  <rect x="985" y="220" width="230" height="150" class="ec2"/>
+  <text x="1100" y="252" text-anchor="middle" class="label">Amazon EC2</text>
+  <text x="1100" y="274" text-anchor="middle" class="small">Linux + Apache + PHP</text>
+  <text x="1100" y="298" text-anchor="middle" class="tiny">aplicação mantida</text>
+  <text x="1100" y="318" text-anchor="middle" class="tiny">SDK/role IAM</text>
+  <text x="1100" y="348" text-anchor="middle" class="tiny">menos carga no DB</text>
+  <rect x="1015" y="420" width="170" height="100" class="ddb"/>
+  <text x="1100" y="452" text-anchor="middle" class="label">Amazon DynamoDB</text>
+  <text x="1100" y="474" text-anchor="middle" class="small">tabela Products</text>
+  <text x="1100" y="494" text-anchor="middle" class="tiny">gerenciado / escalável</text>
+  <text x="1100" y="510" text-anchor="middle" class="tiny">sem servidor de BD</text>
+
+  <!-- arrows -->
+  <path d="M200 340 L305 330" class="ab"/><text x="252" y="318" text-anchor="middle" class="tiny" fill="#2563eb">GET site</text>
+  <path d="M200 355 L625 300" class="ao"/><text x="430" y="300" text-anchor="middle" class="tiny" fill="#d97706">HTTP (IP público)</text>
+  <path d="M200 370 L985 315" class="ag"/><text x="640" y="408" text-anchor="middle" class="tiny" fill="#059669">HTTP (app)</text>
+
+  <path d="M740 370 L740 420" class="a"/><text x="770" y="400" class="tiny">query</text>
+  <path d="M1100 370 L1100 420" class="ag"/><text x="1138" y="400" class="tiny" fill="#059669">Get/Put</text>
+
+  <!-- evolution arrow -->
+  <path d="M540 600 L580 600" class="a"/>
+  <path d="M900 600 L940 600" class="a"/>
+  <text x="560" y="604" text-anchor="middle" class="small">evolui</text>
+  <text x="920" y="604" text-anchor="middle" class="small">migra dados</text>
+
+  <!-- bottom note -->
+  <rect x="260" y="630" width="1000" height="60" class="box"/>
+  <text x="760" y="656" text-anchor="middle" class="small">Resultado: o site deixa de depender do MySQL local e passa a usar DynamoDB (gerenciado), facilitando escala e reduzindo operação.</text>
+  <text x="760" y="676" text-anchor="middle" class="tiny">Boa prática: acesso ao DynamoDB via IAM Role da instância (menor privilégio), sem credenciais no código.</text>
+</svg>
